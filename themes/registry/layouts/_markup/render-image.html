@@ -1,0 +1,7 @@
+{{ $destination := partial "resource-destination.html" . }}
+{{ $parsed := urls.Parse $destination }}
+{{ if or $parsed.Host $parsed.Scheme }}
+  <a href="{{ $destination }}">{{ .PlainText }}</a>
+{{ else }}
+  {{ if .IsBlock }}<figure>{{ end }}<img src="{{ $destination }}" alt="{{ .PlainText }}" loading="lazy">{{ if .IsBlock }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+{{ end }}

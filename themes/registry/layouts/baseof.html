@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default .Summary | plainify | truncate 160 }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" href="/releases/index.xml" type="application/rss+xml" title="Icy Seas Standards releases">
+  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+  {{ if or .IsHome .Params.standard }}
+    {{ $ld := dict "@context" "https://schema.org" "@type" "TechArticle" "name" .Title "url" .Permalink }}
+    {{ if .IsHome }}{{ $ld = dict "@context" "https://schema.org" "@type" "Organization" "name" hugo.Data.catalog.configuration.organization "url" hugo.Data.catalog.configuration.organization_url }}{{ end }}
+    {{ with .Params.release }}
+      {{ $ld = merge $ld (dict "version" .manifest.version "datePublished" .manifest.published_at) }}
+      {{ with .manifest.authors }}
+        {{ $authors := slice }}
+        {{ range . }}{{ $authors = $authors | append (dict "@type" "Person" "name" .name "sameAs" (.orcid | default .url)) }}{{ end }}
+        {{ $ld = merge $ld (dict "author" $authors) }}
+      {{ end }}
+    {{ end }}
+    <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+  {{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="/"><strong>Icy Seas</strong><span>Standards</span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      {{ range slice (dict "title" "Standards" "path" "/standards/") (dict "title" "Schemas" "path" "/schemas/") (dict "title" "Vocabularies" "path" "/vocabularies/") (dict "title" "Guidance" "path" "/guidance/") (dict "title" "Governance" "path" "/governance/") }}
+      <a href="{{ .path }}"{{ if hasPrefix $.RelPermalink .path }} aria-current="true"{{ end }}>{{ .title }}</a>
+      {{ end }}
+    </nav>
+    <div class="header-tools">
+      <a class="search-link" href="/search/"{{ if eq .RelPermalink "/search/" }} aria-current="page"{{ end }}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search</span></a>
+      <button class="theme-toggle icon-button" type="button" aria-label="Switch color theme" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.1A8.6 8.6 0 0 1 8.9 4 8.7 8.7 0 1 0 20 15.1Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-label="Toggle navigation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+{{ block "main" . }}{{ end }}
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div><a class="wordmark" href="/"><strong>Icy Seas</strong><span>Standards</span></a><p>Published by <a href="{{ hugo.Data.catalog.configuration.organization_url }}">Icy Seas Co-Laboratory</a></p></div>
+    <nav aria-label="Footer">
+      <a href="/about/">About</a><a href="/proposals/">Proposals</a><a href="/conformance/">Conformance</a>
+      <a href="/releases/">Releases</a><a href="/governance/#licensing">Licensing</a>
+      {{ with hugo.Data.catalog.configuration.repository }}<a href="{{ . }}">Repository</a>{{ else }}<a href="/about/#source-repository">Repository</a>{{ end }}
+      <a href="/registry.json">Registry JSON</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+baseURL = "https://standards.icyseascolab.io/"
+title = "Icy Seas Standards"
+locale = "en-us"
+defaultContentLanguage = "en"
+theme = "registry"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+canonifyURLs = false
+resourceDir = ".build/resources"
+publishDir = ".build/public"
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[markup.goldmark.extensions]
+definitionList = true
+footnote = true
+
+[markup.goldmark.parser.attribute]
+title = true
+block = true
+
+[markup.highlight]
+noClasses = true
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 4
+
+[module]
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = ".build/generated/content"
+target = "content"
+[[module.mounts]]
+source = ".build/generated/data"
+target = "data"
+[[module.mounts]]
+source = ".build/generated/static"
+target = "static"
+[[module.mounts]]
+source = "node_modules/mermaid/dist/mermaid.min.js"
+target = "static/vendor/mermaid.min.js"
+
+[permalinks.page]
+releases = "/releases/:slug/"

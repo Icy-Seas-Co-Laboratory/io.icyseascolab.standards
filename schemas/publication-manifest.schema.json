@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standards.icyseascolab.io/meta/publication-manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "manifest_version": {
+      "enum": [
+        1
+      ]
+    },
+    "standard_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^ISC-[0-9]{4,}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,63}$"
+    },
+    "publication_status": {
+      "enum": [
+        "published"
+      ]
+    },
+    "published_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "channel": {
+      "enum": [
+        "stable",
+        "prerelease"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      },
+      "required": [
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "directory": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9._/-]+$"
+        },
+        "archive": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      },
+      "required": [
+        "repository",
+        "commit"
+      ],
+      "additionalProperties": false
+    },
+    "specification": {
+      "type": "object",
+      "properties": {
+        "entrypoint": {
+          "enum": [
+            "SPECIFICATION.md"
+          ]
+        },
+        "media_type": {
+          "enum": [
+            "text/markdown"
+          ]
+        }
+      },
+      "required": [
+        "entrypoint",
+        "media_type"
+      ],
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9._/-]+$"
+          },
+          "type": {
+            "enum": [
+              "json-schema",
+              "example",
+              "vocabulary",
+              "conformance",
+              "guidance",
+              "asset",
+              "license",
+              "citation",
+              "release-notes"
+            ]
+          },
+          "media_type": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9.+-]+/[a-z0-9.+-]+$"
+          },
+          "canonical_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^/[a-zA-Z0-9._/+/-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "path",
+          "type",
+          "media_type"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "licenses": {
+      "type": "object",
+      "properties": {
+        "specification": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        },
+        "schemas": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        },
+        "vocabularies": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        },
+        "reference_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        },
+        "examples": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        },
+        "assets": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        },
+        "documentation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*$"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "doi": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "orcid": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"
+          },
+          "ror": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$"
+          },
+          "affiliation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "editors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "orcid": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"
+          },
+          "ror": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$"
+          },
+          "affiliation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "orcid": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://orcid\\.org/[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"
+          },
+          "ror": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://ror\\.org/0[a-hj-km-np-tv-z0-9]{6}[0-9]{2}$"
+          },
+          "affiliation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "funding": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^/[a-zA-Z0-9._/+/-]+$"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "related_publications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^/[a-zA-Z0-9._/+/-]+$"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "citation": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "manifest_version",
+    "standard_id",
+    "version",
+    "publication_status",
+    "published_at",
+    "source",
+    "specification",
+    "licenses",
+    "approval",
+    "resources",
+    "title"
+  ],
+  "additionalProperties": false
+}

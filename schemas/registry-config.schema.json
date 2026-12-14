@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standards.icyseascolab.io/meta/registry-config.schema.json",
+  "type": "object",
+  "properties": {
+    "registry_format_version": {
+      "enum": [
+        1
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "organization_url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "pelagia_url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "featured": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^ISC-[0-9]{4,}$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "registry_format_version",
+    "name",
+    "base_url",
+    "organization",
+    "organization_url",
+    "pelagia_url"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,37 @@
+name: Check upstream releases
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 17 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@61cb8a9741eeb8a550a1b8544337180c0fc8476b # v7.2.0
+        with:
+          version: "0.9.26"
+          python-version: "3.13.11"
+      - run: uv sync --locked --no-install-project
+      - name: Record review candidates
+        shell: bash
+        run: |
+          .venv/bin/python -m registry_tools check-upstream | tee upstream-report.txt
+          {
+            printf '### Upstream release candidates\n\n```text\n'
+            cat upstream-report.txt
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: upstream-review
+          path: upstream-report.txt
+          retention-days: 14

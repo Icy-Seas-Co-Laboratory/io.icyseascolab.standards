@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standards.icyseascolab.io/meta/release.schema.json",
+  "type": "object",
+  "properties": {
+    "manifest": {
+      "$ref": "https://standards.icyseascolab.io/meta/publication-manifest.schema.json"
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "publication_status": {
+      "enum": [
+        "published",
+        "superseded",
+        "withdrawn"
+      ]
+    },
+    "channel": {
+      "enum": [
+        "stable",
+        "prerelease"
+      ]
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9._/-]+$"
+              },
+              "type": {
+                "enum": [
+                  "json-schema",
+                  "example",
+                  "vocabulary",
+                  "conformance",
+                  "guidance",
+                  "asset",
+                  "license",
+                  "citation",
+                  "release-notes"
+                ]
+              },
+              "media_type": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z0-9.+-]+/[a-z0-9.+-]+$"
+              },
+              "canonical_path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^/[a-zA-Z0-9._/+/-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "sha256": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "source_file": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9._/-]+$"
+              },
+              "dialect": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              }
+            },
+            "required": [
+              "path",
+              "type",
+              "media_type",
+              "sha256",
+              "url",
+              "source_file"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "uniqueItems": true
+    },
+    "specification_sha256": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "annotation": {
+      "type": "object",
+      "properties": {
+        "publication_status": {
+          "enum": [
+            "superseded",
+            "withdrawn"
+          ]
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doi": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+        },
+        "errata": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^/[a-zA-Z0-9._/+/-]+$"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "migration_guides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^/[a-zA-Z0-9._/+/-]+$"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "citations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "format": "uri",
+        "pattern": "^https://"
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "manifest",
+    "url",
+    "publication_status",
+    "channel",
+    "resources",
+    "specification_sha256",
+    "annotation",
+    "requirements",
+    "citations",
+    "title"
+  ],
+  "additionalProperties": false
+}

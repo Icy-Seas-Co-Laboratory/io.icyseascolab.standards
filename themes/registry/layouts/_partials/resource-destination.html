@@ -1,0 +1,14 @@
+{{- $destination := .Destination -}}
+{{- $parsed := urls.Parse $destination -}}
+{{- if and .Page.Params.resource_links (not $parsed.Scheme) (not $parsed.Host) (not (hasPrefix $destination "/")) $parsed.Path -}}
+  {{- $path := path.Clean (path.Join (.Page.Params.package_base | default ".") $parsed.Path) -}}
+  {{- if eq $path "SPECIFICATION.md" -}}
+    {{- $destination = (.Page.Params.release_path | default .Page.RelPermalink) -}}
+  {{- else -}}
+    {{- with index .Page.Params.resource_links (lower $path) -}}{{- $destination = . -}}{{- end -}}
+  {{- end -}}
+  {{- if and $parsed.Fragment (not (hasSuffix $destination (printf "#%s" $parsed.Fragment))) -}}
+    {{- $destination = printf "%s#%s" $destination $parsed.Fragment -}}
+  {{- end -}}
+{{- end -}}
+{{- return $destination -}}

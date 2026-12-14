@@ -1,0 +1,1 @@
+{{ if eq .Type "alert" }}<aside class="notice{{ if in (slice "WARNING" "CAUTION" "IMPORTANT") (upper .AlertType) }} warning{{ end }}"><strong>{{ .AlertTitle | default (humanize .AlertType) }}</strong>{{ .Text | safeHTML }}</aside>{{ else }}<blockquote>{{ .Text | safeHTML }}</blockquote>{{ end }}

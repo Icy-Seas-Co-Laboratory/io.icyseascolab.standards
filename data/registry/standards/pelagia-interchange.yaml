@@ -1,0 +1,20 @@
+registry_format_version: 1
+id: ISC-0002
+slug: pelagia-interchange
+title: Pelagia Interchange Format
+abbreviation: null
+description: Exchange of regions of interest and associated metadata from scientific imagery.
+status: working-draft
+identifier_status: provisional
+domains: ["Scientific imaging", "Data interchange"]
+keywords: ["imagery", "regions of interest", "interoperability"]
+maintainers:
+  - name: Icy Seas Co-Laboratory
+    url: https://icyseascolab.io
+source:
+  repository: https://github.com/Icy-Seas-Co-Laboratory/Pelagia
+  specification_path: docs/interchange-specification.md
+  specification_url: https://github.com/Icy-Seas-Co-Laboratory/Pelagia/blob/9bd4ed9d5642f600a7ca9abb043b0c79204cc0ff/docs/interchange-specification.md
+licenses: {}
+relationships: []
+links: []

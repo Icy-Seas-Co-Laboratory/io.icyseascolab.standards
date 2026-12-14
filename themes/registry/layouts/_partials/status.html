@@ -1,0 +1,1 @@
+<span class="status" data-status="{{ . }}">{{ with index (dict "working-draft" "Working draft" "proposal" "Proposal" "candidate" "Candidate" "published" "Published" "superseded" "Superseded" "retired" "Retired" "withdrawn" "Withdrawn") . }}{{ . }}{{ else }}{{ humanize . }}{{ end }}</span>

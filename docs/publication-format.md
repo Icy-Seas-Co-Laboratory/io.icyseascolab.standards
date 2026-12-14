@@ -1,0 +1,9 @@
+# Publication package
+
+A publication is a directory rooted at `publications/releases/ISC-NNNN/VERSION/`. Required files are `publication.yaml`, `SPECIFICATION.md`, and a generated `checksums.sha256`. The manifest declares each additional distributable file, its type, and media type. Declare the applicable licenses and include license texts when required. A preserved publication title, full source revision, and explicit approval reference are required even for a locally authored package.
+
+Use `schemas/publication-manifest.schema.json` as the field reference and `tests/fixtures/example/manifest.yaml` as a synthetic worked example. The package can include release notes, conformance documentation, schema and vocabulary files, examples, fixture data, license documents, citation files, technical guidance, and supported raster or document assets. Put files under descriptive package-relative paths and link using Markdown. The HTML renderer resolves links to declared resources. Keep a standalone copy of the source Markdown and download the associated files to reconstruct the source layout. Manifests and checksums in the repository preserve the full archival map.
+
+The SHA-256 file is generated from sorted package-relative paths and includes the manifest and specification. The checksum file is excluded from its own digest. Published package contents are byte-for-byte immutable. Use `data/registry/annotations/ISC-NNNN/VERSION.yaml` for administrative updates. A new version carries any corrections to normative material.
+
+Ingestion fills a missing publication title from the catalog and records it in the immutable manifest. Use a source snapshot or an HTTPS GitHub repository and commit. Tag and archive provenance may be recorded when available. Remote content is reviewed and distribution clearance is determined before merging the package.

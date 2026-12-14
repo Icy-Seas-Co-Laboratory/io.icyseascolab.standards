@@ -1,0 +1,18 @@
+slug: widgets
+title: Fictional Widget Vocabulary
+description: Synthetic terminology for registry tests.
+terms:
+  - id: widget
+    label: Widget
+    definition: A synthetic widget.
+    status: active
+    narrower: [test-widget]
+  - id: test-widget
+    label: Test widget
+    alternative_labels: [Fixture widget]
+    definition: A widget used in synthetic tests.
+    status: active
+    broader: [widget]
+    mappings:
+      - type: close
+        uri: https://example.org/terms/widget

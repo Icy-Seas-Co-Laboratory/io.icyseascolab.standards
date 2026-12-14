@@ -1,0 +1,15 @@
+{{ define "main" }}
+<main id="main" class="shell interior">
+{{ partial "breadcrumbs.html" . }}
+<div class="docs-grid">
+  {{ partial "sidebar.html" . }}
+  <article class="prose" data-pagefind-body>
+    {{ partial "search-metadata.html" . }}
+    <div class="entry-meta"><span class="identifier">{{ .Params.standard }}</span>{{ partial "status.html" "working-draft" }}</div>
+    <h1>{{ .Title }}</h1><p class="notice warning">Working draft. Content may change before publication.</p>
+    {{ .Content }}
+  </article>
+  <aside class="toc" aria-label="On this page"><p>On this page</p>{{ .TableOfContents }}</aside>
+</div>
+</main>
+{{ end }}

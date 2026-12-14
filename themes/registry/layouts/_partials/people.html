@@ -1,0 +1,1 @@
+{{ range . }}<div>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ with .affiliation }} · {{ . }}{{ end }}{{ with .orcid }} <a href="{{ . }}">ORCID</a>{{ end }}{{ with .ror }} <a href="{{ . }}">ROR</a>{{ end }}</div>{{ end }}

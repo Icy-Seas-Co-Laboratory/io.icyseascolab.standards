@@ -1,0 +1,18 @@
+classes:
+  - id: FWX-STRUCTURAL
+    title: Structural
+    requirements: [FWX-REQ-001]
+limitations: [Synthetic fixtures cover only one structural requirement.]
+tests:
+  - id: FWX-TEST-001
+    requirement: FWX-REQ-001
+    description: A string marker is valid.
+    expected: valid
+    fixture: examples/valid.json
+    schema: https://standards.icyseascolab.io/schemas/fictional/1.0.0/widget.schema.json
+  - id: FWX-TEST-002
+    requirement: FWX-REQ-001
+    description: A numeric marker is invalid.
+    expected: invalid
+    fixture: examples/invalid.json
+    schema: https://standards.icyseascolab.io/schemas/fictional/1.0.0/widget.schema.json

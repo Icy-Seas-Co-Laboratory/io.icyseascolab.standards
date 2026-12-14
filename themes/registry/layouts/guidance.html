@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  {{ with where site.Pages "Params.content_type" "guidance" }}
+  <section><h2>Versioned implementation guides</h2>
+    <ul class="record-list">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> · Version {{ .Params.version }}</li>{{ end }}</ul>
+  </section>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+</main>
+{{ end }}

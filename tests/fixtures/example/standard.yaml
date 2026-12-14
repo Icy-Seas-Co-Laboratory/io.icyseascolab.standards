@@ -1,0 +1,12 @@
+registry_format_version: 1
+id: ISC-9999
+slug: fictional
+title: Fictional Widget Exchange
+abbreviation: FWX
+description: Synthetic registry fixture for fictional widgets.
+status: candidate
+identifier_status: approved
+domains: [Testing]
+keywords: [widget, synthetic]
+maintainers:
+  - name: Synthetic Test Organization

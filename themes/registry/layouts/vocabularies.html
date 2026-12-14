@@ -1,0 +1,9 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}<header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  <p><a href="/vocabularies.json">Vocabulary index (JSON)</a></p>
+  {{ if hugo.Data.catalog.vocabularies }}<ul class="record-list">{{ range hugo.Data.catalog.vocabularies }}<li><a href="{{ (urls.Parse .url).Path }}">{{ .title }} {{ .version }}</a> · <a href="/id/{{ .standard_id }}/">{{ .standard_id }}</a></li>{{ end }}</ul>
+  {{ else }}<p class="notice">The registry has no published vocabularies yet.</p>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+</main>
+{{ end }}

@@ -1,0 +1,22 @@
+registry_format_version: 1
+id: ISC-0005
+slug: scientific-transformations
+title: Scientific Transformation Specification
+abbreviation: null
+description: A proposed framework for describing scientific processing operations and their inputs and outputs.
+status: proposal
+identifier_status: provisional
+domains: ["Scientific computation"]
+keywords: ["processing", "transformations", "reproducibility"]
+maintainers:
+  - name: Icy Seas Co-Laboratory
+    url: https://icyseascolab.io
+source:
+  repository: null
+  specification_path: null
+licenses: {}
+relationships: []
+links:
+  - label: IAS record-local scientific transformations guidance
+    url: https://github.com/Icy-Seas-Co-Laboratory/instrument-archive-standard/blob/d106f04ae90da69e320fd6d8874048f1bcf9443b/docs/scientific-transformations.md
+    kind: background

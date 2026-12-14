@@ -1,0 +1,6 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}<header class="page-heading"><h1>{{ .Title }}</h1></header>
+  <h2>Versions</h2><ul class="record-list">{{ range .Params.versions }}<li><a href="{{ .url }}">Version {{ .version }}</a> · {{ partial "status.html" .status }}</li>{{ end }}</ul>
+</main>
+{{ end }}

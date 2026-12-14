@@ -1,0 +1,48 @@
+manifest_version: 1
+standard_id: ISC-9999
+version: 1.0.0
+publication_status: published
+published_at: "2000-01-01"
+source:
+  repository: https://github.com/example/fictional
+  commit: "0000000000000000000000000000000000000000"
+  tag: v1.0.0
+approval:
+  reference: https://example.org/registry-test/approval
+specification:
+  entrypoint: SPECIFICATION.md
+  media_type: text/markdown
+licenses:
+  specification: CC-BY-4.0
+  schemas: MIT
+  examples: CC0-1.0
+  vocabularies: CC0-1.0
+  documentation: CC-BY-4.0
+authors:
+  - name: Synthetic Test Organization
+resources:
+  - path: schemas/widget.schema.json
+    type: json-schema
+    title: Widget schema
+    media_type: application/schema+json
+  - path: examples/valid.json
+    type: example
+    media_type: application/json
+    schema: https://standards.icyseascolab.io/schemas/fictional/1.0.0/widget.schema.json
+  - path: examples/invalid.json
+    type: example
+    media_type: application/json
+  - path: vocabularies/widgets.yaml
+    type: vocabulary
+    media_type: application/yaml
+  - path: conformance/suite.yaml
+    type: conformance
+    media_type: application/yaml
+  - path: guidance/IMPLEMENTATION.md
+    type: guidance
+    title: Fixture implementation notes
+    media_type: text/markdown
+  - path: CHANGELOG.md
+    type: release-notes
+    title: Release notes
+    media_type: text/markdown

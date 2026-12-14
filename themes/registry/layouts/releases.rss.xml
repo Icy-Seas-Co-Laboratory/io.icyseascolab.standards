@@ -1,0 +1,4 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0"><channel><title>{{ site.Title }} releases</title><link>{{ .Permalink }}</link><description>Release history for Icy Seas Standards</description><language>en</language>
+{{ range hugo.Data.catalog.releases }}<item><title>{{ .title }} {{ .manifest.version }}</title><link>{{ .url }}</link><guid>{{ .url }}</guid><pubDate>{{ time.AsTime .manifest.published_at | time.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate><description>{{ humanize .publication_status }} · {{ humanize .channel }}</description></item>{{ end }}
+</channel></rss>

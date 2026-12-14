@@ -1,0 +1,11 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}<header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  <div class="prose">{{ .Content }}</div>
+  {{ $hasResources := false }}
+  {{ range hugo.Data.catalog.releases }}{{ $release := . }}{{ range .resources }}{{ if in (slice "example" "conformance") .type }}{{ if not $hasResources }}<h2>Versioned resources</h2>{{ $hasResources = true }}{{ end }}
+    <p><a href="{{ .canonical_path }}" download>{{ .title | default .path }}</a> · <a href="{{ (urls.Parse $release.url).Path }}">{{ $release.title }} {{ $release.manifest.version }}</a></p>{{ end }}{{ end }}{{ end }}
+  {{ if not $hasResources }}<p class="notice">Versioned examples and test suites will appear here with their releases.</p>{{ end }}
+  {{ range hugo.Data.catalog.standards }}{{ range .conformance }}<p><a href="{{ .url }}">{{ .label }}</a>{{ with .description }} · {{ . }}{{ end }}</p>{{ end }}{{ end }}
+</main>
+{{ end }}

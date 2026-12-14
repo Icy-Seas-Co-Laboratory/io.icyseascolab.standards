@@ -1,0 +1,5 @@
+# Security
+
+Use the source repository's private vulnerability reporting feature if enabled. Otherwise use the organization contact listed on [Icy Seas Co-Laboratory](https://icyseascolab.io/) to request a private reporting channel. Include affected versions, impact, and enough information to reproduce the issue safely. Keep sensitive data out of public issues.
+
+The deployment contains static files. GitHub Pages offers limited control over response headers. Review dependencies and action pins, protect the publication branch, and use narrowly scoped workflow permissions. Ingestion reads explicitly declared files, rejects links and special archive entries, bounds archive sizes, and never runs upstream code. Hugo omits raw HTML, imported shortcodes are rejected, Mermaid loads locally with sandboxed rendering, and schema references resolve from an offline registry. Review Markdown and every downloadable binary for confidentiality and licensing before approval. Integrity checks protect against accidental edits. Preserve independent copies of releases for long-term verification.

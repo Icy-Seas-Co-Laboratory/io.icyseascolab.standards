@@ -1,0 +1,16 @@
+{{ $standard := index hugo.Data.catalog.standards_by_id .Params.standard }}
+<aside class="sidebar" aria-label="Standard navigation">
+  <p class="identifier">{{ $standard.id }}</p>
+  <a class="side-title" href="{{ (urls.Parse $standard.url).Path }}">{{ $standard.title }}</a>
+  {{ with $standard.latest }}<a href="{{ (urls.Parse .url).Path }}">Latest stable · {{ .version }}</a>{{ end }}
+  {{ with $standard.draft }}<a href="{{ (urls.Parse .).Path }}">Working draft</a>{{ end }}
+  {{ if $standard.publications }}
+  <label for="version-select">Version</label>
+  <select id="version-select">
+    <option value="">Select a release</option>
+    {{ range $standard.publications }}<option value="{{ (urls.Parse .url).Path }}"{{ if eq $.Params.version .version }} selected{{ end }}>{{ .version }}{{ if ne .publication_status "published" }} · {{ humanize .publication_status }}{{ else if eq .channel "prerelease" }} · Prerelease{{ end }}</option>{{ end }}
+  </select>
+  <noscript><ul>{{ range $standard.publications }}<li><a href="{{ (urls.Parse .url).Path }}">{{ .version }}</a></li>{{ end }}</ul></noscript>
+  {{ end }}
+  <a href="/standards/">All standards</a>
+</aside>

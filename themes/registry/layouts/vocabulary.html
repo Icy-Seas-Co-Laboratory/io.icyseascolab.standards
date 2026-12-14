@@ -1,0 +1,17 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}{{ partial "search-metadata.html" . }}
+  <header class="page-heading"><div class="entry-meta"><span class="identifier">Version {{ .Params.version }}</span>{{ partial "status.html" .Params.publication_status }}</div><h1>{{ .Title }}</h1><p>{{ .Params.vocabulary.description }}</p></header>
+  {{ with .Params.notice }}<p class="notice warning">{{ . }}</p>{{ end }}
+  <p class="downloads">{{ range .Params.downloads }}<a href="{{ .url }}" download>{{ .label }}</a>{{ end }}</p>
+  <div class="table-wrap" role="region" aria-label="Vocabulary terms" tabindex="0"><table><thead><tr><th>Identifier</th><th>Preferred label and alternatives</th><th>Definition</th><th>Status and relationships</th></tr></thead><tbody>{{ range .Params.vocabulary.terms }}
+    <tr id="{{ .id }}"><td><a href="#{{ .id }}"><code>{{ .id }}</code></a></td><td>{{ .label }}{{ with .alternative_labels }}<small>{{ delimit . ", " }}</small>{{ end }}</td><td>{{ .definition }}{{ with .description }}<small>{{ . }}</small>{{ end }}</td>
+    <td>{{ humanize .status }}{{ with .deprecation }}<small>{{ . }}</small>{{ end }}
+      {{ $term := . }}{{ range slice "broader" "narrower" "related" }}{{ $direction := . }}{{ with index $term . }}<small>{{ humanize $direction }} {{ range . }}<a href="#{{ . }}">{{ . }}</a> {{ end }}</small>{{ end }}{{ end }}
+      {{ range .mappings }}<small>{{ humanize .type }} mapping <a href="{{ .uri }}">{{ .uri }}</a></small>{{ end }}
+      {{ range .units }}<small>Unit <a href="{{ . }}">{{ . }}</a></small>{{ end }}
+      {{ range .references }}<small><a href="{{ . }}">Reference</a></small>{{ end }}
+    </td></tr>
+  {{ end }}</tbody></table></div>
+</main>
+{{ end }}

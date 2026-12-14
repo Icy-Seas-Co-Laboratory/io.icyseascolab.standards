@@ -1,0 +1,18 @@
+{{ define "main" }}
+<main id="main" class="shell interior">
+{{ partial "breadcrumbs.html" . }}
+<div class="docs-grid">
+  {{ partial "sidebar.html" . }}
+  <article class="prose" data-pagefind-body>
+    {{ partial "search-metadata.html" . }}
+    <div class="entry-meta"><span class="identifier">Version {{ .Params.version }}</span>{{ partial "status.html" .Params.publication_status }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.notice }}<p class="notice warning">{{ . }}</p>{{ end }}
+    <p><a href="{{ .Params.release_path }}">Specification</a></p>
+    <ul class="record-list">
+      {{ range .Params.entries }}<li><a href="{{ .canonical_path }}" download>{{ .title | default .path }}</a>{{ with .description }} · {{ . }}{{ end }}<small>{{ .media_type }}</small></li>{{ end }}
+    </ul>
+  </article>
+</div>
+</main>
+{{ end }}

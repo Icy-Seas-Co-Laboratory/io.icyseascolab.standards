@@ -1,0 +1,10 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}<header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  <div class="prose">{{ .Content }}</div>
+  {{ range slice "proposal" "working-draft" "candidate" }}
+    {{ $entries := where hugo.Data.catalog.standards "status" . }}
+    {{ if $entries }}<section class="records"><h2>{{ humanize . }}</h2><ul class="record-list">{{ range $entries }}<li><a href="{{ (urls.Parse .url).Path }}">{{ .id }} · {{ .title }}</a>{{ with .draft }} · <a href="{{ (urls.Parse .).Path }}">Read draft</a>{{ end }}<p>{{ .description }}</p></li>{{ end }}</ul></section>{{ end }}
+  {{ end }}
+</main>
+{{ end }}

@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{ $standard := index hugo.Data.catalog.standards_by_id .Params.standard }}
+{{ $release := .Params.release }}
+<main id="main" class="shell interior">
+{{ partial "breadcrumbs.html" . }}
+<div class="docs-grid">
+  {{ partial "sidebar.html" . }}
+  <article class="prose" data-pagefind-body>
+    {{ partial "search-metadata.html" . }}
+    <div class="entry-meta"><span class="identifier">{{ $standard.id }}</span>{{ partial "status.html" $release.publication_status }}{{ if eq $release.channel "prerelease" }}<span>Prerelease</span>{{ end }}</div>
+    <h1>{{ $release.title }}</h1><p class="lede">Version {{ .Params.version }} · <time datetime="{{ $release.manifest.published_at }}">{{ $release.manifest.published_at }}</time></p>
+    {{ if $release.annotation.notice }}<p class="notice warning"><strong>{{ humanize $release.publication_status }}.</strong> {{ $release.annotation.notice }}</p>
+    {{ else if eq $release.channel "prerelease" }}<p class="notice warning">This version is a prerelease.</p>{{ end }}
+    {{ if and $standard.latest (ne $standard.latest.version .Params.version) }}<p class="notice">Latest stable release is <a href="{{ (urls.Parse $standard.latest.url).Path }}">version {{ $standard.latest.version }}</a>.</p>{{ end }}
+    {{ with $release.annotation.errata }}<h2 id="errata">Errata</h2><ul>{{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}</ul>{{ end }}
+    <div class="specification">{{ .Content }}</div>
+    {{ with .Params.documents }}<h2 id="supporting-documents">Supporting documents</h2><ul>{{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}</ul>{{ end }}
+    {{ with $release.annotation.migration_guides }}<h2 id="migration">Migration guides</h2><ul>{{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}</ul>{{ end }}
+    <h2 id="downloads">Downloads and resources</h2>
+    <ul>
+      <li><a href="specification.md" download>Specification Markdown</a></li>
+      <li><a href="release.json" download>Release metadata (JSON)</a></li>
+      <li><a href="publication.yaml" download>Publication manifest (YAML)</a></li>
+      <li><a href="checksums.sha256" download>Package checksums (SHA-256)</a></li>
+      {{ range $release.resources }}<li><a href="{{ .canonical_path }}" download>{{ .title | default .path }}</a>{{ with .description }} · {{ . }}{{ end }}</li>{{ end }}
+    </ul>
+    <h2 id="provenance">Provenance and licensing</h2>
+    <dl class="metadata">
+      <dt>Source revision</dt><dd><a href="{{ $release.manifest.source.repository }}"><code>{{ $release.manifest.source.commit }}</code></a>
+      {{ with $release.manifest.source.tag }} · {{ . }}{{ end }}</dd>
+      <dt>Approval</dt><dd><a href="{{ $release.manifest.approval.reference }}">Publication review</a></dd>
+      {{ range $key, $value := $release.manifest.licenses }}{{ with $value }}<dt>{{ humanize $key }} license</dt><dd>{{ . }}</dd>{{ end }}{{ end }}
+    </dl>
+    <h2 id="citation">Citation</h2><p>{{ .Params.citation }}</p>
+    {{ with $release.manifest.authors }}<div><strong>Authors</strong>{{ partial "people.html" . }}</div>{{ end }}
+    {{ with $release.manifest.editors }}<div><strong>Editors</strong>{{ partial "people.html" . }}</div>{{ end }}
+    {{ with $release.manifest.related_publications }}<p><strong>Related publications</strong></p><ul>{{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}</ul>{{ end }}
+    {{ with or $release.annotation.doi $release.manifest.doi }}<p><a href="https://doi.org/{{ . }}">DOI {{ . }}</a></p>{{ end }}
+    <ul>{{ range $label, $url := $release.citations }}<li><a href="{{ (urls.Parse $url).Path }}" download>{{ $label }}</a></li>{{ end }}</ul>
+  </article>
+  <aside class="toc" aria-label="On this page"><p>On this page</p>{{ .TableOfContents }}<a href="#downloads">Downloads and resources</a><a href="#provenance">Provenance</a><a href="#citation">Citation</a></aside>
+</div>
+</main>
+{{ end }}

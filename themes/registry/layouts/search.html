@@ -1,0 +1,15 @@
+{{ define "main" }}
+<main id="main" class="shell interior">
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  <form id="search-form" class="search-form" hidden>
+    <label for="search-query">Search terms</label><div class="search-controls"><input id="search-query" name="q" type="search" placeholder="Try ISC-0001 or instrument archives"><button class="button primary" type="submit">Search</button></div>
+    <div id="search-filters" class="filters"></div>
+    <label class="check"><input name="archive" type="checkbox"> Include historical versions and working drafts</label>
+  </form>
+  <p id="search-status" role="status" aria-live="polite"></p>
+  <ol id="search-results" class="search-results"></ol>
+  <button id="search-more" type="button" class="button secondary" hidden>Show more results</button>
+  <noscript><p>Full-text search uses JavaScript. You can browse the <a href="/standards/">standards catalog</a> directly.</p></noscript>
+</main>
+{{ end }}

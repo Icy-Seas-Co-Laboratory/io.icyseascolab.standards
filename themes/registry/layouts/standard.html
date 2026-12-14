@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{ $standard := index hugo.Data.catalog.standards_by_id .Params.standard }}
+<main id="main" class="shell interior">
+{{ partial "breadcrumbs.html" . }}
+<div class="docs-grid">
+  {{ partial "sidebar.html" . }}
+  <article class="prose" data-pagefind-body>
+    <div class="entry-meta"><span class="identifier" data-pagefind-filter="Standard">{{ $standard.id }}</span>{{ partial "status.html" $standard.status }}{{ if eq $standard.identifier_status "provisional" }}<span class="muted">Provisional identifier</span>{{ end }}</div>
+    <h1>{{ .Title }}</h1><p class="lede">{{ $standard.description }}</p>
+    <span hidden data-pagefind-filter="Status">{{ $standard.status }}</span><span hidden data-pagefind-filter="Type">Standard</span><span hidden data-pagefind-filter="Scope">current</span>
+    {{ range $standard.domains }}<span hidden data-pagefind-filter="Domain">{{ . }}</span>{{ end }}
+    {{ with $standard.abbreviation }}<span class="identifier">{{ . }}</span>{{ end }}
+    {{ with $standard.notice }}<p class="notice warning">{{ . }}</p>{{ end }}
+    {{ with $standard.scope }}<h2 id="scope">Scope</h2><p>{{ . }}</p>{{ end }}
+    {{ with $standard.deprecation }}<p class="notice warning">{{ . }}</p>{{ end }}
+    {{ if $standard.latest }}<p><a class="button primary" href="{{ (urls.Parse $standard.latest.url).Path }}">Read version {{ $standard.latest.version }} <span aria-hidden="true">→</span></a></p>
+    {{ else }}<p class="notice">This catalog entry has no stable publication.</p>{{ end }}
+    {{ with $standard.draft }}<p><a href="{{ (urls.Parse .).Path }}">Read the working draft</a></p>{{ end }}
+    {{ if $standard.publications }}
+      <h2 id="releases">Release history</h2>
+      <ul class="record-list">{{ range $standard.publications }}<li><a href="{{ (urls.Parse .url).Path }}">Version {{ .version }}</a> · <time>{{ .published_at }}</time> · {{ partial "status.html" .publication_status }}{{ if eq .channel "prerelease" }} · Prerelease{{ end }}</li>{{ end }}</ul>
+    {{ end }}
+    {{ with $standard.latest }}
+      {{ $version := .version }}
+      {{ range hugo.Data.catalog.releases }}
+        {{ if and (eq .manifest.standard_id $standard.id) (eq .manifest.version $version) .resources }}
+          <h2 id="release-resources">Latest release resources</h2>
+          <ul>{{ range .resources }}<li><a href="{{ .canonical_path }}" download>{{ .title | default .path }}</a>{{ with .description }} · {{ . }}{{ end }}</li>{{ end }}</ul>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $standard.relationships }}<h2 id="relationships">Related standards</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Relationships"><table><thead><tr><th>Relationship</th><th>Target</th><th>Evidence</th></tr></thead><tbody>
+      {{ range . }}<tr><td>{{ humanize .type }}</td><td>{{ $target := index hugo.Data.catalog.standards_by_id .target }}{{ if $target }}{{ $url := (urls.Parse $target.url).Path }}{{ with .version }}{{ range where $target.publications "version" . }}{{ $url = (urls.Parse .url).Path }}{{ end }}{{ end }}<a href="{{ $url }}">{{ $target.id }} · {{ $target.title }}{{ with .version }} {{ . }}{{ end }}</a>{{ else }}<a href="{{ .target }}">{{ .target }}</a>{{ with .version }} · {{ . }}{{ end }}{{ end }}</td><td>{{ with .evidence }}<a href="{{ .url }}">{{ .label }}</a>{{ else }}—{{ end }}</td></tr>{{ end }}
+    </tbody></table></div>{{ end }}
+    <h2 id="metadata">Registry metadata</h2>
+    <dl class="metadata">
+      <dt>Domains</dt><dd>{{ delimit $standard.domains " · " }}</dd>
+      <dt>Keywords</dt><dd>{{ delimit $standard.keywords ", " }}</dd>
+      {{ range $key := slice "maintainers" "authors" "editors" "contributors" }}{{ with index $standard $key }}<dt>{{ humanize $key }}</dt><dd>{{ partial "people.html" . }}</dd>{{ end }}{{ end }}
+      {{ with $standard.source.repository }}<dt>Upstream repository</dt><dd><a href="{{ . }}">{{ . | replaceRE "^https://github.com/" "" }}</a>{{ with $standard.source.specification_path }}<div><code>{{ . }}</code></div>{{ end }}{{ with $standard.source.specification_url }}<a href="{{ . }}">Browse upstream specification</a>{{ end }}</dd>{{ end }}
+      {{ with $standard.source.issue_tracker }}<dt>Issue tracker</dt><dd><a href="{{ . }}">Report an issue</a></dd>{{ end }}
+      {{ with $standard.source.discussion }}<dt>Discussion</dt><dd><a href="{{ . }}">Discussion forum</a></dd>{{ end }}
+      {{ range $key, $value := $standard.licenses }}{{ with $value }}<dt>{{ humanize $key }} license</dt><dd>{{ . }}</dd>{{ end }}{{ end }}
+      {{ with $standard.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">{{ . }}</a></dd>{{ end }}
+    </dl>
+    {{ range $group := slice "links" "implementations" "conformance" "governance" "related_publications" "funding" }}
+      {{ with index $standard $group }}<h2>{{ humanize $group }}</h2><ul>{{ range . }}<li><a href="{{ .url }}">{{ .label }}</a>{{ with .description }} · {{ . }}{{ end }}</li>{{ end }}</ul>{{ end }}
+    {{ end }}
+    {{ if $standard.latest }}<h2 id="citation">Citation</h2><p><a href="{{ (urls.Parse $standard.latest.url).Path }}#citation">Citation for version {{ $standard.latest.version }}</a></p>{{ end }}
+    <p><a href="standard.json">Download standard metadata (JSON)</a></p>
+  </article>
+  <aside class="toc" aria-label="On this page"><p>On this page</p>{{ if $standard.publications }}<a href="#releases">Release history</a>{{ end }}{{ if $standard.relationships }}<a href="#relationships">Related standards</a>{{ end }}<a href="#metadata">Registry metadata</a>{{ if $standard.latest }}<a href="#citation">Citation</a>{{ end }}</aside>
+</div>
+</main>
+{{ end }}

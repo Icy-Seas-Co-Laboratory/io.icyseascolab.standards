@@ -1,0 +1,15 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  <form id="catalog-filters" class="filters" hidden>
+    <label>Find a standard<input id="catalog-query" type="search" placeholder="Search by name, identifier, or keyword"></label>
+    <label><span id="catalog-status-label">Status</span><select id="catalog-status" aria-labelledby="catalog-status-label"><option value="">All statuses</option>{{ range sort (uniq (apply hugo.Data.catalog.standards "index" "." "status")) }}<option value="{{ . }}">{{ humanize . }}</option>{{ end }}</select></label>
+    <label><span id="catalog-domain-label">Domain</span><select id="catalog-domain" aria-labelledby="catalog-domain-label"><option value="">All domains</option>{{ $domains := slice }}{{ range hugo.Data.catalog.standards }}{{ $domains = $domains | append .domains }}{{ end }}{{ range sort (uniq $domains) }}<option>{{ . }}</option>{{ end }}</select></label>
+    <button type="reset" class="button secondary">Reset</button>
+  </form>
+  <p id="catalog-count" class="muted" aria-live="polite"></p>
+  {{ partial "catalog-table.html" (dict "compact" false) }}
+  <div class="prose">{{ .Content }}</div>
+</main>
+{{ end }}

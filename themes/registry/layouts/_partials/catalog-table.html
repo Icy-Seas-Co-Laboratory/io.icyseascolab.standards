@@ -1,0 +1,14 @@
+<div class="table-wrap" tabindex="0" role="region" aria-label="Standards catalog">
+<table class="catalog"><thead><tr><th scope="col">Identifier</th><th scope="col">Standard</th><th scope="col">Status</th><th scope="col">Latest stable</th>{{ if not .compact }}<th scope="col">Maintainer</th>{{ end }}</tr></thead>
+<tbody>
+{{ range hugo.Data.catalog.standards }}
+<tr data-status="{{ .status }}" data-domains="{{ delimit .domains "|" }}" data-query="{{ .id }} {{ .title }} {{ .abbreviation }} {{ .description }} {{ delimit .keywords " " }} {{ delimit .domains " " }} {{ range .maintainers }}{{ .name }} {{ end }} {{ with .latest }}{{ .version }} {{ .published_at }}{{ end }} {{ range .relationships }}{{ .type }} {{ .target }} {{ end }}">
+  <td><a class="identifier" href="/id/{{ .id }}/">{{ .id }}</a>{{ if eq .identifier_status "provisional" }}<small>Provisional</small>{{ end }}</td>
+  <td><a class="entry-title" href="{{ (urls.Parse .url).Path }}">{{ .title }}</a>{{ if not $.compact }}<small>{{ with .abbreviation }}{{ . }} · {{ end }}{{ delimit .domains " · " }}</small><small>{{ .description }}</small>{{ end }}</td>
+  <td>{{ partial "status.html" .status }}</td>
+  <td>{{ with .latest }}<a href="{{ (urls.Parse .url).Path }}">{{ .version }}</a><small>{{ .published_at }}</small>{{ else }}<span class="muted">—<span class="sr-only">No stable release</span></span>{{ end }}</td>
+  {{ if not $.compact }}<td>{{ range .maintainers }}<div>{{ .name }}</div>{{ end }}</td>{{ end }}
+</tr>
+{{ end }}
+</tbody></table>
+</div>

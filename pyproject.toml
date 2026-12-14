@@ -1,0 +1,15 @@
+[project]
+name = "icyseas-standards"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["PyYAML==6.0.3", "jsonschema[format-nongpl]==4.26.0"]
+
+[project.scripts]
+registry = "registry_tools.__main__:main"
+
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["registry_tools*"]

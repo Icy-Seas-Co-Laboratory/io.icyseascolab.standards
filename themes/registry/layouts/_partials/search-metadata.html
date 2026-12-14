@@ -1,0 +1,5 @@
+{{ with .Params.standard }}<span hidden data-pagefind-filter="Standard">{{ . }}</span>{{ range (index hugo.Data.catalog.standards_by_id .).domains }}<span hidden data-pagefind-filter="Domain">{{ . }}</span>{{ end }}{{ end }}
+{{ with .Params.version }}<span hidden data-pagefind-filter="Version">{{ . }}</span>{{ end }}
+{{ with .Params.publication_status }}<span hidden data-pagefind-filter="Status">{{ . }}</span>{{ end }}
+<span hidden data-pagefind-filter="Scope">{{ .Params.search_scope | default "current" }}</span>
+<span hidden data-pagefind-filter="Type">{{ .Params.content_type | default "Guidance" }}</span>

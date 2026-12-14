@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: Cite the exact release for scientific use. This citation describes the registry software.
+title: Icy Seas Standards
+type: software
+authors:
+  - name: Icy Seas Co-Laboratory
+url: https://standards.icyseascolab.io/
+abstract: Static registry and publication tooling for Icy Seas Co-Laboratory specifications.

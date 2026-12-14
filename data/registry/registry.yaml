@@ -1,0 +1,7 @@
+registry_format_version: 1
+name: Icy Seas Standards
+base_url: https://standards.icyseascolab.io
+organization: Icy Seas Co-Laboratory
+organization_url: https://icyseascolab.io
+pelagia_url: https://icyseascolab.io/product/pelagia/
+featured: [ISC-0001, ISC-0002]

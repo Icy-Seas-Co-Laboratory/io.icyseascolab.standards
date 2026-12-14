@@ -1,0 +1,8 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}<header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  <p class="downloads"><a href="/releases.json">Release index (JSON)</a><a href="/releases/index.xml">Subscribe (RSS)</a></p>
+  {{ if hugo.Data.catalog.releases }}<ul class="record-list">{{ range hugo.Data.catalog.releases }}<li><a href="{{ (urls.Parse .url).Path }}">{{ .title }} {{ .manifest.version }}</a><span> · </span><time datetime="{{ .manifest.published_at }}">{{ .manifest.published_at }}</time><span> · </span>{{ partial "status.html" .publication_status }}{{ if eq .channel "prerelease" }} · Prerelease{{ end }}</li>{{ end }}</ul>
+  {{ else }}<p class="notice">The registry has no published releases yet.</p>{{ end }}
+</main>
+{{ end }}

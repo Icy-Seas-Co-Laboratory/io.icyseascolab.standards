@@ -1,0 +1,8 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}
+  <header class="page-heading"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ if .RegularPages }}<ul class="record-list">{{ range .RegularPages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+</main>
+{{ end }}

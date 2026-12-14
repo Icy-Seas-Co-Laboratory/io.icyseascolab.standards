@@ -1,0 +1,9 @@
+<nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="/">Home</a></li>
+{{ if .Params.standard }}
+  {{ $standard := index hugo.Data.catalog.standards_by_id .Params.standard }}
+  <li><a href="/standards/">Standards</a></li>
+  {{ if ne .RelPermalink (urls.Parse $standard.url).Path }}<li><a href="{{ (urls.Parse $standard.url).Path }}">{{ $standard.id }}</a></li>{{ end }}
+{{ else }}
+  {{ range after 1 .Ancestors.Reverse }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+{{ end }}
+<li aria-current="page">{{ .Title }}</li></ol></nav>

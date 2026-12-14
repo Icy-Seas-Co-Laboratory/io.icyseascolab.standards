@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standards.icyseascolab.io/meta/registry.schema.json",
+  "type": "object",
+  "properties": {
+    "configuration": {
+      "$ref": "https://standards.icyseascolab.io/meta/registry-config.schema.json"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "standards": {
+      "type": "array",
+      "items": {
+        "$ref": "https://standards.icyseascolab.io/meta/standard.schema.json"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "configuration",
+    "revision",
+    "standards"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,61 @@
+name: Validate registry
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      base:
+        type: string
+        default: ""
+      upload:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: "24.5.0"
+      - uses: astral-sh/setup-uv@61cb8a9741eeb8a550a1b8544337180c0fc8476b # v7.2.0
+        with:
+          version: "0.9.26"
+          python-version: "3.13.11"
+      - name: Install verified Hugo Extended
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/hugo"
+          cd "$RUNNER_TEMP/hugo"
+          archive=hugo_extended_0.164.0_linux-amd64.tar.gz
+          curl --fail --silent --show-error --location --proto '=https' --retry 3 \
+            "https://github.com/gohugoio/hugo/releases/download/v0.164.0/$archive" -o "$archive"
+          printf '%s  %s\n' fea17b8c076f950bb2e9f9486667bdaa29422883888d509d63931c73e8a9b3a4 "$archive" | sha256sum -c
+          tar -xzf "$archive" hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+      - run: make setup
+      - name: Validate registry and protected history
+        env:
+          REGISTRY_BASE: ${{ github.event.pull_request.base.sha || inputs.base }}
+        shell: bash
+        run: |
+          if [[ -n "$REGISTRY_BASE" && "$REGISTRY_BASE" != 0000000000000000000000000000000000000000 ]]; then
+            [[ "$REGISTRY_BASE" =~ ^[0-9a-f]{40}$ ]]
+            make validate BASE="$REGISTRY_BASE"
+          else
+            make validate
+          fi
+      - run: make test
+      - run: make build
+      - if: inputs.upload
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: .build/public

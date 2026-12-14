@@ -1,0 +1,20 @@
+registry_format_version: 1
+id: ISC-0003
+slug: oracle-training-set
+title: Oracle Builder Training Set Specification
+abbreviation: null
+description: Packaging training datasets and annotations for scientific image analysis.
+status: working-draft
+identifier_status: provisional
+domains: ["Machine learning", "Scientific imaging"]
+keywords: ["training data", "annotations", "machine learning"]
+maintainers:
+  - name: Icy Seas Co-Laboratory
+    url: https://icyseascolab.io
+source:
+  repository: https://github.com/Icy-Seas-Co-Laboratory/oracle-builder
+  specification_path: docs/dataset-schema-v1.md
+  specification_url: https://github.com/Icy-Seas-Co-Laboratory/oracle-builder/blob/a9eeefdc1d442e77b9e1ca34e24970f2a193cb46/docs/dataset-schema-v1.md
+licenses: {}
+relationships: []
+links: []

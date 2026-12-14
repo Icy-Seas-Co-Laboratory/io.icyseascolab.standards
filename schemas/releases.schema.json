@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standards.icyseascolab.io/meta/releases.schema.json",
+  "type": "array",
+  "items": {
+    "$ref": "https://standards.icyseascolab.io/meta/release.schema.json"
+  },
+  "uniqueItems": true
+}

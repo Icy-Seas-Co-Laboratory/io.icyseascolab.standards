@@ -1,0 +1,19 @@
+registry_format_version: 1
+id: ISC-0006
+slug: scientific-parameters
+title: Scientific Parameter and Measurement Vocabulary
+abbreviation: null
+description: A proposed vocabulary for identifying scientific parameters and describing measurements.
+status: proposal
+identifier_status: provisional
+domains: ["Scientific metadata", "Vocabularies"]
+keywords: ["parameters", "measurements", "units"]
+maintainers:
+  - name: Icy Seas Co-Laboratory
+    url: https://icyseascolab.io
+source:
+  repository: null
+  specification_path: null
+licenses: {}
+relationships: []
+links: []

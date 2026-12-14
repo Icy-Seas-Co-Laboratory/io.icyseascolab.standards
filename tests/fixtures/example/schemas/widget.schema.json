@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standards.icyseascolab.io/schemas/fictional/1.0.0/widget.schema.json",
+  "$defs": {"marker": {"type": "string"}},
+  "type": "object",
+  "required": ["marker"],
+  "properties": {"marker": {"$ref": "#/$defs/marker"}}
+}

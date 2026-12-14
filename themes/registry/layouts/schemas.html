@@ -1,0 +1,18 @@
+{{ define "main" }}
+<main id="main" class="shell interior" data-pagefind-body>
+  {{ partial "breadcrumbs.html" . }}<header class="page-heading"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+  <p><a href="/schemas.json">Schema index (JSON)</a></p>
+  {{ if hugo.Data.catalog.schemas }}
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Schema registry"><table><thead><tr><th>Schema</th><th>Standard and version</th><th>Dialect</th><th>Source and integrity</th></tr></thead>
+  <tbody>{{ range hugo.Data.catalog.schemas }}{{ $standard := index hugo.Data.catalog.standards_by_id .standard_id }}<tr>
+    <td><a href="{{ .resource.canonical_path }}" download>{{ .resource.title | default .resource.path }}</a><small>{{ .resource.description }}</small><small><code>{{ .resource.url }}</code></small></td>
+    <td><a href="/id/{{ .standard_id }}/">{{ .standard_id }}</a>{{ range where $standard.publications "version" .version }} · <a href="{{ (urls.Parse .url).Path }}">{{ .version }}</a>{{ end }}<small>{{ partial "status.html" .publication_status }}</small></td>
+    <td>JSON Schema<small><a href="{{ .resource.dialect }}">{{ .resource.dialect }}</a></small></td>
+    <td><code>{{ .resource.source_file }}</code><small><code>SHA-256 {{ .resource.sha256 }}</code></small></td>
+  </tr>{{ end }}</tbody></table></div>
+  {{ else }}<p class="notice">The registry has no published release schemas yet.</p>{{ end }}
+  <div class="prose"><h2>Registry metadata schemas</h2><ul>
+    {{ range slice "registry" "standard" "release" "publication-manifest" "vocabulary" "conformance" }}<li><a href="/meta/{{ . }}.schema.json">{{ humanize . }}</a></li>{{ end }}
+  </ul>{{ .Content }}</div>
+</main>
+{{ end }}

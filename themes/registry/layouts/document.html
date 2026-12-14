@@ -1,0 +1,13 @@
+{{ define "main" }}
+<main id="main" class="shell interior">
+{{ partial "breadcrumbs.html" . }}
+<div class="docs-grid">
+  {{ if .Params.standard }}{{ partial "sidebar.html" . }}{{ else }}<aside class="sidebar"><a href="/guidance/">Technical guidance</a><a href="/conformance/">Conformance</a><a href="/governance/">Governance</a><a href="/about/">About</a></aside>{{ end }}
+  <article class="prose" data-pagefind-body>{{ partial "search-metadata.html" . }}
+    <h1>{{ .Title }}</h1>{{ with .Params.version }}<p class="lede">Version {{ . }} · <a href="{{ $.Params.release_path }}">Specification</a></p>{{ end }}
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}{{ .Content }}
+  </article>
+  <aside class="toc" aria-label="On this page"><p>On this page</p>{{ .TableOfContents }}</aside>
+</div>
+</main>
+{{ end }}
